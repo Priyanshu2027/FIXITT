@@ -23,7 +23,7 @@ app.use((req, res, next) => {
 // MONGODB CONNECTION
 
 mongoose.connect(
-"mongodb+srv://priyanshusanwal56_db_user:bbDggBvMcDkHyLeW@cluster0.79pzvxj.mongodb.net/?appName=Cluster0"
+"mongodb+srv://name:password@cluster0.79pzvxj.mongodb.net/?appName=Cluster0"
 )
 .then(() => {
   console.log("MongoDB Connected");
