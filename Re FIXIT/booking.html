@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Service - FIXIT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0b1120,#162044);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px 20px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:'';
+    position:absolute;
+    width:600px;height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(0,119,255,0.12),transparent 70%);
+    top:-200px;right:-150px;
+    pointer-events:none;
+  }
+
+  body::after{
+    content:'';
+    position:absolute;
+    width:500px;height:500px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(0,198,255,0.08),transparent 70%);
+    bottom:-150px;left:-100px;
+    pointer-events:none;
+  }
+
+  .page-wrap{
+    width:100%;
+    max-width:800px;
+    position:relative;
+    z-index:1;
+    animation:slideUp 0.5s ease-out;
+  }
+
+  @keyframes slideUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* NAV */
+
+  .top-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:24px;
+  }
+
+  .top-nav .logo{
+    font-size:22px;
+    font-weight:800;
+    color:#fff;
+    text-decoration:none;
+    letter-spacing:-0.5px;
+  }
+
+  .top-nav .logo span{color:#0077ff;}
+
+  .top-nav a.back-link{
+    color:rgba(255,255,255,0.5);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .top-nav a.back-link:hover{color:#fff;}
+
+  /* MAIN CARD */
+
+  .card{
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:44px 48px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.4);
+  }
+
+  .card h1{
+    font-size:28px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:4px;
+  }
+
+  .card .page-sub{
+    font-size:14px;
+    color:rgba(255,255,255,0.4);
+    margin-bottom:32px;
+  }
+
+  /* TWO-COLUMN LAYOUT */
+
+  .booking-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+
+  @media(max-width:700px){
+    .booking-grid{grid-template-columns:1fr;gap:28px;}
+    .card{padding:28px 24px;}
+  }
+
+  /* LEFT COLUMN - FORM */
+
+  .form-section h2{
+    font-size:16px;
+    font-weight:600;
+    color:rgba(255,255,255,0.7);
+    margin-bottom:18px;
+    letter-spacing:0.3px;
+  }
+
+  .form-group{
+    margin-bottom:16px;
+  }
+
+  .form-group label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:rgba(255,255,255,0.5);
+    margin-bottom:5px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select{
+    width:100%;
+    padding:12px 14px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    outline:none;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    color:#fff;
+    transition:0.3s;
+  }
+
+  .form-group input[type="date"],
+  .form-group input[type="time"]{
+    color-scheme:dark;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    padding-right:10px;
+  }
+
+  .form-group input[type="date"]::-webkit-calendar-picker-indicator,
+  .form-group input[type="time"]::-webkit-calendar-picker-indicator{
+    filter:invert(1);
+    opacity:0.5;
+    cursor:pointer;
+    transition:0.3s;
+    padding:4px;
+  }
+
+  .form-group input[type="date"]::-webkit-calendar-picker-indicator:hover,
+  .form-group input[type="time"]::-webkit-calendar-picker-indicator:hover{
+    opacity:1;
+  }
+
+  .form-group input[type="date"]::-webkit-datetime-edit,
+  .form-group input[type="time"]::-webkit-datetime-edit{
+    color:#fff;
+  }
+
+  .form-group input[type="date"]::-webkit-datetime-edit-placeholder,
+  .form-group input[type="time"]::-webkit-datetime-edit-placeholder{
+    color:rgba(255,255,255,0.25);
+  }
+
+
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder{
+    color:rgba(255,255,255,0.25);
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus{
+    border-color:rgba(0,119,255,0.5);
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 0 3px rgba(0,119,255,0.08);
+  }
+
+  .form-group textarea{
+    resize:vertical;
+    min-height:80px;
+  }
+
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  @media(max-width:450px){
+    .form-row{grid-template-columns:1fr;}
+  }
+
+  /* RIGHT COLUMN - SUMMARY */
+
+  .summary-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:24px;
+  }
+
+  .summary-card .sc-title{
+    font-size:14px;
+    font-weight:600;
+    color:rgba(255,255,255,0.5);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:16px;
+  }
+
+  .summary-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 0;
+    font-size:14px;
+    color:rgba(255,255,255,0.6);
+  }
+
+  .summary-row .sr-label{color:rgba(255,255,255,0.5);}
+  .summary-row .sr-value{color:#fff;font-weight:500;}
+
+  .summary-divider{
+    border:none;
+    border-top:1px solid rgba(255,255,255,0.06);
+    margin:10px 0;
+  }
+
+  .summary-row.total{
+    font-size:18px;
+    font-weight:700;
+  }
+
+  .summary-row.total .sr-label{color:#fff;}
+  .summary-row.total .sr-value{color:#0077ff;}
+
+  /* CONFIRM BUTTON */
+
+  .confirm-btn{
+    width:100%;
+    padding:14px;
+    margin-top:24px;
+    background:linear-gradient(135deg,#0077ff,#005ad1);
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    transition:0.3s;
+  }
+
+  .confirm-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(0,119,255,0.3);
+  }
+
+  .confirm-btn:active{
+    transform:translateY(0);
+  }
+
+  .confirm-btn:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none!important;
+  }
+
+  /* SUCCESS OVERLAY */
+
+  .success-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(10px);
+    z-index:999;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .success-overlay.show{display:flex;}
+
+  .success-card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:24px;
+    padding:48px 40px;
+    text-align:center;
+    max-width:400px;
+    width:90%;
+    animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+
+  @keyframes popIn{
+    from{opacity:0;transform:scale(0.7);}
+    to{opacity:1;transform:scale(1);}
+  }
+
+  .success-card .check-circle{
+    width:72px;height:72px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+    font-size:32px;
+    color:#fff;
+    box-shadow:0 8px 30px rgba(22,163,74,0.3);
+  }
+
+  .success-card h2{
+    font-size:24px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:6px;
+  }
+
+  .success-card p{
+    color:rgba(255,255,255,0.5);
+    font-size:14px;
+    line-height:1.6;
+  }
+
+  .success-card .redir{
+    margin-top:20px;
+    font-size:13px;
+    color:rgba(255,255,255,0.3);
+  }
+
+  .success-card .dots{
+    display:inline-flex;
+    margin-left:6px;
+  }
+
+  .success-card .dots span{
+    width:5px;height:5px;
+    border-radius:50%;
+    background:#0077ff;
+    margin:0 2px;
+    animation:bounce 1.2s infinite;
+  }
+
+  .success-card .dots span:nth-child(2){animation-delay:0.2s;}
+  .success-card .dots span:nth-child(3){animation-delay:0.4s;}
+
+  @keyframes bounce{
+    0%,80%,100%{transform:translateY(0);}
+    40%{transform:translateY(-6px);}
+  }
+
+  /* RESPONSIVE */
+
+  @media(max-width:600px){
+    body{padding:16px 12px;}
+    .top-nav{margin-bottom:16px;}
+    .top-nav .logo{font-size:18px;}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="top-nav">
+    <a href="index%20(5).html" class="logo">FI<span>X</span>IT</a>
+    <a href="index%20(5).html" class="back-link">&#8592; Back</a>
+  </div>
+
+  <div class="card">
+
+    <h1>Book a Service</h1>
+    <p class="page-sub">Fill in your details to confirm the booking</p>
+
+    <div class="booking-grid">
+
+      <!-- LEFT - FORM -->
+
+      <div class="form-section">
+
+        <h2>Your Information</h2>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input id="customerName" type="text" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input id="phone" type="tel" placeholder="Enter your phone number">
+        </div>
+
+        <h2 style="margin-top:18px;">Schedule</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input id="bookingDate" type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input id="bookingTime" type="time">
+          </div>
+        </div>
+
+        <h2 style="margin-top:18px;">Details</h2>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea id="address" placeholder="Enter your full address"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Describe your issue</label>
+          <textarea id="issue" placeholder="Briefly describe what needs to be done"></textarea>
+        </div>
+
+      </div>
+
+      <!-- RIGHT - SUMMARY -->
+
+      <div>
+
+        <div class="summary-card">
+          <div class="sc-title">Booking Summary</div>
+
+          <div class="summary-row">
+            <span class="sr-label">Helper</span>
+            <span class="sr-value" id="helperName"></span>
+          </div>
+
+          <div class="summary-row">
+            <span class="sr-label">Service</span>
+            <span class="sr-value" id="serviceName"></span>
+          </div>
+
+          <div class="summary-row">
+            <span class="sr-label">Location</span>
+            <span class="sr-value" id="locationName"></span>
+          </div>
+
+          <hr class="summary-divider">
+
+          <div class="summary-row">
+            <span class="sr-label">Service Charge</span>
+            <span class="sr-value">&#8377;<span id="servicePrice">0</span></span>
+          </div>
+
+          <div class="summary-row">
+            <span class="sr-label">Platform Fee</span>
+            <span class="sr-value">&#8377;<span id="platformFee">49</span></span>
+          </div>
+
+          <hr class="summary-divider">
+
+          <div class="summary-row total">
+            <span class="sr-label">Total</span>
+            <span class="sr-value">&#8377;<span id="totalPrice">0</span></span>
+          </div>
+
+        </div>
+
+        <button class="confirm-btn" id="confirmBtn" onclick="confirmBooking()">
+          Confirm Booking
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="check-circle">&#10003;</div>
+    <h2>Booking Confirmed!</h2>
+    <p>Your service has been booked successfully.</p>
+    <p class="redir">
+      Redirecting to your dashboard
+      <span class="dots">
+        <span></span><span></span><span></span>
+      </span>
+    </p>
+  </div>
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("helperName").textContent = params.get("helper");
+document.getElementById("serviceName").textContent = params.get("service");
+document.getElementById("locationName").textContent = params.get("location");
+
+const service = params.get("service");
+const prices = {
+  "Plumber": 299,
+  "Electrician": 349,
+  "Cleaner": 249,
+  "Carpenter": 399,
+  "Technician": 449
+};
+
+const servicePrice = prices[service] || 299;
+const platformFee = 49;
+
+document.getElementById("servicePrice").textContent = servicePrice;
+document.getElementById("totalPrice").textContent = servicePrice + platformFee;
+
+// AUTO-FILL USER DATA
+
+const userData = (() => {
+  try { return JSON.parse(localStorage.getItem("fixit_user")); }
+  catch(e) { return null; }
+})();
+
+if (userData) {
+  if (userData.name) document.getElementById("customerName").value = userData.name;
+  if (userData.phone) document.getElementById("phone").value = userData.phone;
+}
+
+async function confirmBooking(){
+  const btn = document.getElementById("confirmBtn");
+
+  const fields = {
+    customerName: document.getElementById("customerName").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    bookingDate: document.getElementById("bookingDate").value,
+    bookingTime: document.getElementById("bookingTime").value,
+    address: document.getElementById("address").value.trim(),
+    issue: document.getElementById("issue").value.trim()
+  };
+
+  if (!fields.customerName || !fields.phone || !fields.bookingDate || !fields.bookingTime || !fields.address || !fields.issue) {
+    // highlight empty fields gently
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Booking...";
+
+  try {
+    const response = await fetch("http://localhost:5000/bookings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        helperName: document.getElementById("helperName").textContent,
+        service: document.getElementById("serviceName").textContent,
+        location: document.getElementById("locationName").textContent,
+        ...fields,
+        servicePrice,
+        platformFee,
+        totalAmount: servicePrice + platformFee
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      localStorage.setItem("fixit_last_phone", fields.phone);
+      document.getElementById("successOverlay").classList.add("show");
+      setTimeout(() => { window.location.href = "index (5).html"; }, 2500);
+    } else {
+      alert("Failed to save booking: " + (data.message || "Unknown error"));
+      btn.disabled = false;
+      btn.textContent = "Confirm Booking";
+    }
+  } catch(err) {
+    console.log(err);
+    alert("Server Error. Please try again.");
+    btn.disabled = false;
+    btn.textContent = "Confirm Booking";
+  }
+}
+
+</script>
+
+</body>
+</html>

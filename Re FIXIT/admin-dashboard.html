@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | FIXIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+    body{background:#0a0f1e;color:#e2e8f0;min-height:100vh;}
+    ::-webkit-scrollbar{width:6px;height:6px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.15);}
+
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:#0d1225;border-right:1px solid rgba(255,255,255,0.05);padding:24px 16px;display:flex;flex-direction:column;z-index:10;}
+    .sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 8px;margin-bottom:4px;}
+    .sidebar-logo .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#0077ff,#005ad1);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;}
+    .sidebar-logo .logo-text{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.3px;}
+    .sidebar-logo .logo-text span{color:#0077ff;}
+    .sidebar .role-tag{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:rgba(255,255,255,0.15);padding:0 8px;margin-bottom:28px;}
+    .sidebar .nav{display:flex;flex-direction:column;gap:2px;flex:1;}
+    .sidebar .nav a{padding:9px 12px;border-radius:8px;color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;font-weight:500;transition:all 0.15s;display:flex;align-items:center;gap:10px;cursor:pointer;}
+    .sidebar .nav a:hover{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);}
+    .sidebar .nav a.active{background:rgba(0,119,255,0.1);color:#60a5fa;}
+    .sidebar .nav a .icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
+    .sidebar .nav a .nav-badge{margin-left:auto;font-size:10px;background:rgba(255,255,255,0.06);padding:1px 7px;border-radius:10px;color:rgba(255,255,255,0.3);}
+    .sidebar-footer{margin-top:auto;border-top:1px solid rgba(255,255,255,0.05);padding-top:12px;}
+    .sidebar-footer .admin-mini{display:flex;align-items:center;gap:10px;padding:8px 4px;margin-bottom:4px;}
+    .sidebar-footer .admin-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0077ff,#005ad1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+    .sidebar-footer .admin-name{font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);}
+    .sidebar-footer .logout-btn{width:100%;padding:8px 12px;border-radius:8px;color:rgba(255,255,255,0.25);font-size:12px;font-weight:500;cursor:pointer;transition:0.15s;border:none;background:none;text-align:left;display:flex;align-items:center;gap:10px;}
+    .sidebar-footer .logout-btn:hover{background:rgba(220,38,38,0.08);color:#fca5a5;}
+
+    .main{margin-left:240px;padding:28px 32px;min-height:100vh;}
+    .main-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+    .main-header-left{}
+    .main-header-left h1{font-size:22px;font-weight:700;color:#f1f5f9;}
+    .main-header-left .breadcrumb{font-size:12px;color:rgba(255,255,255,0.25);margin-top:2px;}
+    .main-header-left .breadcrumb span{color:rgba(255,255,255,0.45);}
+    .main-header-right{display:flex;align-items:center;gap:10px;}
+    .header-btn{padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.5);font-size:12px;font-weight:500;cursor:pointer;transition:0.15s;display:flex;align-items:center;gap:6px;}
+    .header-btn:hover{background:rgba(255,255,255,0.06);color:#e2e8f0;}
+
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:12px;margin-bottom:28px;}
+    .stat-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden;}
+    .stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+    .stat-card:nth-child(1)::before{background:#0077ff;}
+    .stat-card:nth-child(2)::before{background:#8b5cf6;}
+    .stat-card:nth-child(3)::before{background:#06b6d4;}
+    .stat-card:nth-child(4)::before{background:#f59e0b;}
+    .stat-card:nth-child(5)::before{background:#10b981;}
+    .stat-card:nth-child(6)::before{background:#ef4444;}
+    .stat-card .stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+    .stat-card .stat-icon{font-size:18px;opacity:0.3;}
+    .stat-card .stat-value{font-size:26px;font-weight:800;color:#f1f5f9;line-height:1.2;}
+    .stat-card .stat-label{font-size:12px;color:rgba(255,255,255,0.35);}
+
+    .section{display:none;animation:fadeIn 0.2s ease;}
+    .section.active{display:block;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+    .section-header-left{display:flex;align-items:center;gap:10px;}
+    .section-header-left h2{font-size:16px;font-weight:600;color:#e2e8f0;}
+    .section-header-left .count{font-size:12px;color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04);padding:2px 10px;border-radius:10px;}
+    .section-header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .search-input{padding:7px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:8px;outline:none;font-size:12px;color:#e2e8f0;width:180px;transition:0.15s;}
+    .search-input:focus{border-color:rgba(0,119,255,0.4);background:rgba(255,255,255,0.06);}
+    .search-input::placeholder{color:rgba(255,255,255,0.2);}
+
+    .table-wrap{overflow-x:auto;background:rgba(255,255,255,0.015);border:1px solid rgba(255,255,255,0.05);border-radius:12px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th{text-align:left;padding:10px 14px;color:rgba(255,255,255,0.3);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.015);white-space:nowrap;}
+    td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(255,255,255,0.75);font-size:12.5px;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:rgba(255,255,255,0.02);}
+
+    .status-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:10.5px;font-weight:600;white-space:nowrap;}
+    .status-badge::before{content:'';width:5px;height:5px;border-radius:50%;}
+    .status-badge.Pending{background:rgba(234,179,8,0.08);color:#fbbf24;}
+    .status-badge.Pending::before{background:#fbbf24;}
+    .status-badge.Confirmed{background:rgba(37,99,235,0.08);color:#93c5fd;}
+    .status-badge.Confirmed::before{background:#93c5fd;}
+    .status-badge.In-Progress{background:rgba(59,130,246,0.08);color:#93c5fd;}
+    .status-badge.In-Progress::before{background:#93c5fd;}
+    .status-badge.Completed{background:rgba(22,163,74,0.08);color:#86efac;}
+    .status-badge.Completed::before{background:#86efac;}
+    .status-badge.Cancelled{background:rgba(220,38,38,0.08);color:#fca5a5;}
+    .status-badge.Cancelled::before{background:#fca5a5;}
+    .status-badge.Y{background:rgba(22,163,74,0.08);color:#86efac;}
+    .status-badge.Y::before{background:#86efac;}
+    .status-badge.N{background:rgba(220,38,38,0.08);color:#fca5a5;}
+    .status-badge.N::before{background:#fca5a5;}
+
+    .btn{padding:6px 14px;border:none;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+    .btn-sm{padding:4px 10px;font-size:11px;border-radius:5px;}
+    .btn-primary{background:linear-gradient(135deg,#0077ff,#005ad1);color:#fff;}
+    .btn-primary:hover{box-shadow:0 3px 12px rgba(0,119,255,0.3);transform:translateY(-1px);}
+    .btn-secondary{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.06);}
+    .btn-secondary:hover{background:rgba(255,255,255,0.08);color:#e2e8f0;}
+    .btn-danger{background:rgba(220,38,38,0.1);color:#fca5a5;}
+    .btn-danger:hover{background:rgba(220,38,38,0.18);}
+    .btn-success{background:rgba(22,163,74,0.1);color:#86efac;}
+    .btn-success:hover{background:rgba(22,163,74,0.18);}
+    .btn-warning{background:rgba(234,179,8,0.1);color:#fbbf24;}
+    .btn-warning:hover{background:rgba(234,179,8,0.18);}
+    .btn:disabled{opacity:0.4;cursor:not-allowed;transform:none!important;}
+
+    select.status-select{background:#1a1f33;border:1px solid rgba(255,255,255,0.1);border-radius:5px;padding:4px 22px 4px 8px;color:#e2e8f0;font-size:11.5px;outline:none;cursor:pointer;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0l4.5 5L9 0z' fill='%2364748b'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;transition:border-color 0.15s;}
+    select.status-select:focus{border-color:rgba(0,119,255,0.4);}
+    select.status-select option{background:#1a1f33;color:#e2e8f0;}
+    .status-updating{pointer-events:none;opacity:0.5;}
+
+    .empty-state{text-align:center;padding:40px 20px;color:rgba(255,255,255,0.2);font-size:13px;}
+    .empty-state .empty-icon{font-size:28px;margin-bottom:8px;opacity:0.3;}
+
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);z-index:50;align-items:center;justify-content:center;animation:fadeIn 0.15s ease;}
+    .modal-overlay.show{display:flex;}
+    .modal{background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;width:480px;max-width:92%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+    .modal h3{font-size:17px;font-weight:700;color:#f1f5f9;margin-bottom:2px;}
+    .modal .modal-sub{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:18px;}
+    .modal .field{display:flex;margin-bottom:6px;font-size:13px;line-height:1.7;}
+    .modal .field .field-label{width:110px;flex-shrink:0;color:rgba(255,255,255,0.3);font-weight:500;}
+    .modal .field .field-value{color:rgba(255,255,255,0.75);}
+    .modal .divider{border:none;border-top:1px solid rgba(255,255,255,0.05);margin:12px 0;}
+    .modal .input-group{margin-bottom:12px;}
+    .modal .input-group label{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;}
+    .modal .input-group input,.modal .input-group select{width:100%;padding:8px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:7px;outline:none;font-size:13px;color:#e2e8f0;transition:0.15s;}
+    .modal .input-group input:focus,.modal .input-group select:focus{border-color:rgba(0,119,255,0.4);}
+    .modal .btn-row{display:flex;gap:8px;margin-top:16px;}
+    .modal .btn-row .btn{flex:1;padding:9px;font-size:13px;}
+
+    .toast{position:fixed;bottom:24px;right:24px;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;z-index:200;display:none;animation:slideIn 0.25s ease;max-width:360px;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+    .toast.success{background:#065f46;color:#a7f3d0;display:flex;align-items:center;gap:8px;border:1px solid rgba(16,185,129,0.2);}
+    .toast.error{background:#7f1d1d;color:#fca5a5;display:flex;align-items:center;gap:8px;border:1px solid rgba(239,68,68,0.2);}
+    .toast.info{background:#1e3a5f;color:#93c5fd;display:flex;align-items:center;gap:8px;border:1px solid rgba(59,130,246,0.2);}
+    @keyframes slideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+    .confirm-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:150;align-items:center;justify-content:center;animation:fadeIn 0.12s ease;}
+    .confirm-overlay.show{display:flex;}
+    .confirm-box{background:#111827;border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:24px;width:360px;max-width:90%;}
+    .confirm-box .confirm-icon{font-size:32px;margin-bottom:8px;}
+    .confirm-box h4{font-size:15px;font-weight:600;color:#f1f5f9;margin-bottom:4px;}
+    .confirm-box p{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:18px;}
+    .confirm-box .btn-row{display:flex;gap:8px;}
+    .confirm-box .btn-row .btn{flex:1;padding:8px;font-size:12px;}
+
+    .loading-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.15);border-top-color:#60a5fa;border-radius:50%;animation:spin 0.5s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .skeleton{background:rgba(255,255,255,0.04);border-radius:6px;animation:pulse 1.5s ease-in-out infinite;height:20px;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+    .customer-link{color:rgba(0,119,255,0.8);cursor:pointer;font-weight:500;text-decoration:none;}
+    .customer-link:hover{color:#60a5fa;text-decoration:underline;}
+    .text-muted{color:rgba(255,255,255,0.25);font-size:11.5px;}
+
+    @media(max-width:768px){
+      .sidebar{width:56px;padding:16px 8px;}
+      .sidebar .logo-text,.sidebar .role-tag,.sidebar .nav a span:not(.icon){display:none;}
+      .sidebar .nav a{justify-content:center;padding:8px;margin:0;}
+      .sidebar-footer .admin-mini{justify-content:center;}
+      .sidebar-footer .admin-name,.sidebar-footer .logout-btn span:not(.icon){display:none;}
+      .sidebar-footer .logout-btn{justify-content:center;padding:8px;}
+      .main{margin-left:56px;padding:20px 14px;}
+      .stats-grid{grid-template-columns:repeat(2,1fr);}
+      .search-input{width:130px;}
+    }
+    @media(max-width:480px){
+      .stats-grid{grid-template-columns:1fr;}
+      .main-header{flex-direction:column;align-items:stretch;}
+      .main-header-right{justify-content:flex-end;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">F</div>
+      <span class="logo-text">FI<span>XI</span>T</span>
+    </div>
+    <div class="role-tag">Admin Panel</div>
+    <div class="nav" id="sidebarNav">
+      <a class="active" data-section="dashboard"><span class="icon">&#9632;</span> <span>Dashboard</span></a>
+      <a data-section="users"><span class="icon">&#128101;</span> <span>Users</span></a>
+      <a data-section="bookings"><span class="icon">&#128203;</span> <span>Bookings</span></a>
+      <a data-section="helpers"><span class="icon">&#128188;</span> <span>Helpers</span></a>
+      <a data-section="requests"><span class="icon">&#128221;</span> <span>Requests</span><span class="nav-badge" id="pendingBadge">0</span></a>
+      <a data-section="workers"><span class="icon">&#128295;</span> <span>Workers</span></a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="admin-mini">
+        <div class="admin-avatar" id="adminAvatar">A</div>
+        <span class="admin-name" id="adminName">Admin</span>
+      </div>
+      <button class="logout-btn" onclick="adminLogout()"><span class="icon">&#128682;</span> <span>Logout</span></button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="main-header">
+      <div class="main-header-left">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="breadcrumb">FIXIT / <span id="breadcrumbSection">Dashboard</span></div>
+      </div>
+      <div class="main-header-right">
+        <button class="header-btn" onclick="refreshAll()">&#8635; Refresh</button>
+        <button class="header-btn" onclick="adminLogout()">&#128682; Sign Out</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="section active" id="sec-dashboard">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#128101;</span></div><div class="stat-value" id="statUsers">-</div><div class="stat-label">Total Users</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#128203;</span></div><div class="stat-value" id="statBookings">-</div><div class="stat-label">Total Bookings</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#128188;</span></div><div class="stat-value" id="statHelpers">-</div><div class="stat-label">Total Helpers</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#9203;</span></div><div class="stat-value" id="statPending">-</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#10003;</span></div><div class="stat-value" id="statCompleted">-</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card"><div class="stat-top"><span class="stat-icon">&#10007;</span></div><div class="stat-value" id="statCancelled">-</div><div class="stat-label">Cancelled</div></div>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="section" id="sec-users">
+      <div class="section-header">
+        <div class="section-header-left"><h2>All Users</h2><span class="count" id="usersCount"></span></div>
+        <div class="section-header-right">
+          <input class="search-input" id="usersSearch" placeholder="Search users..." oninput="renderUsers()">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Admin ID</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="section" id="sec-bookings">
+      <div class="section-header">
+        <div class="section-header-left"><h2>All Bookings</h2><span class="count" id="bookingsCount"></span></div>
+        <div class="section-header-right">
+          <input class="search-input" id="bookingsSearch" placeholder="Search bookings..." oninput="renderBookings()">
+          <button class="btn btn-sm btn-secondary" onclick="refreshBookings()" id="refreshBookingsBtn">&#8635;</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Customer</th><th>Service</th><th>Helper</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingsBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- WORKERS -->
+    <div class="section" id="sec-workers">
+      <div class="section-header">
+        <div class="section-header-left"><h2>All Workers</h2><span class="count" id="workersCount"></span></div>
+        <div class="section-header-right">
+          <input class="search-input" id="workersSearch" placeholder="Search workers..." oninput="renderWorkers()">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Profession</th><th>Locality</th><th>Contact</th><th>Email</th><th>Experience</th><th>Rating</th><th>Jobs</th><th>Verified</th></tr></thead><tbody id="workersBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- HELPERS -->
+    <div class="section" id="sec-helpers">
+      <div class="section-header">
+        <div class="section-header-left"><h2>All Helpers</h2><span class="count" id="helpersCount"></span></div>
+        <div class="section-header-right">
+          <button class="btn btn-sm btn-primary" onclick="showAddHelper()">+ Add Helper</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Service</th><th>Location</th><th>Price</th><th>Phone</th><th>Experience</th><th>Approved</th><th>Actions</th></tr></thead><tbody id="helpersBody"></tbody></table>
+      </div>
+    </div>
+
+    <!-- PENDING REQUESTS -->
+    <div class="section" id="sec-requests">
+      <div class="section-header">
+        <div class="section-header-left"><h2>Pending Helper Requests</h2><span class="count" id="pendingCount"></span></div>
+        <div class="section-header-right">
+          <button class="btn btn-sm btn-secondary" onclick="loadPendingHelpers()">&#8635; Refresh</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Name</th><th>Service</th><th>Location</th><th>Price</th><th>Phone</th><th>Experience</th><th>Requested On</th><th>Actions</th></tr></thead><tbody id="pendingBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD HELPER MODAL -->
+  <div class="modal-overlay" id="addHelperModal">
+    <div class="modal">
+      <h3>Add New Helper</h3>
+      <p class="modal-sub">Enter the helper's details below</p>
+      <div class="input-group"><label>Name</label><input type="text" id="helperName"></div>
+      <div class="input-group"><label>Service</label><input type="text" id="helperService"></div>
+      <div class="input-group"><label>Location</label><input type="text" id="helperLocation"></div>
+      <div class="input-group"><label>Price (&#8377;)</label><input type="number" id="helperPrice"></div>
+      <div class="input-group"><label>Phone</label><input type="text" id="helperPhone"></div>
+      <div class="input-group"><label>Experience</label><input type="text" id="helperExperience" placeholder="e.g. 5 years"></div>
+      <div class="input-group"><label>Image URL</label><input type="text" id="helperImage" placeholder="Optional"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="hideAddHelper()">Cancel</button>
+        <button class="btn btn-primary" onclick="addHelper()" id="addHelperSubmit">Add Helper</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING DETAILS MODAL -->
+  <div class="modal-overlay" id="bookingDetailModal">
+    <div class="modal">
+      <h3>Booking Details</h3>
+      <p class="modal-sub" id="bookingDetailSub"></p>
+      <div id="bookingDetailContent"></div>
+      <hr class="divider">
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="hideBookingDetail()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DIALOG -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-icon" id="confirmIcon">&#9888;&#65039;</div>
+      <h4 id="confirmTitle">Confirm</h4>
+      <p id="confirmMessage">Are you sure?</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="confirmCancel()">Cancel</button>
+        <button class="btn btn-danger" id="confirmActionBtn" onclick="confirmProceed()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let adminData = null;
+    let allUsers = [];
+    let allBookings = [];
+    let allHelpers = [];
+    let allPending = [];
+    let allWorkers = [];
+
+    let confirmCallback = null;
+
+    // --- CONFIRM DIALOG ---
+    function showConfirm(title, message, callback, dangerText) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      document.getElementById("confirmActionBtn").textContent = dangerText || "Delete";
+      document.getElementById("confirmIcon").textContent = dangerText ? "\u26A0\uFE0F" : "\u2753";
+      confirmCallback = callback;
+      document.getElementById("confirmOverlay").classList.add("show");
+    }
+    function confirmCancel() {
+      document.getElementById("confirmOverlay").classList.remove("show");
+      confirmCallback = null;
+    }
+    function confirmProceed() {
+      document.getElementById("confirmOverlay").classList.remove("show");
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    }
+
+    // --- AUTH ---
+    function getToken() {
+      return {
+        "x-admin-id": adminData.adminId,
+        "x-admin-token": adminData._token || ""
+      };
+    }
+
+    function adminLogout() {
+      localStorage.removeItem("fixit_admin");
+      sessionStorage.removeItem("fixit_admin_token");
+      window.location.href = "admin-login.html";
+    }
+
+    // --- TOAST ---
+    function showToast(msg, type) {
+      const t = document.getElementById("toast");
+      const icon = type === "success" ? "\u2713" : type === "error" ? "\u2717" : "\u2139";
+      t.innerHTML = icon + " " + msg;
+      t.className = "toast " + type;
+      clearTimeout(t._timeout);
+      t._timeout = setTimeout(() => { t.className = "toast"; }, 3000);
+    }
+
+    // --- NAV ---
+    function showSection(name) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
+      const sec = document.getElementById("sec-" + name);
+      if (sec) sec.classList.add("active");
+      const link = document.querySelector(`.nav a[data-section="${name}"]`);
+      if (link) link.classList.add("active");
+      const titles = { dashboard: "Dashboard", users: "Users", bookings: "Bookings", helpers: "Helpers", requests: "Pending Requests", workers: "Workers" };
+      document.getElementById("pageTitle").textContent = titles[name] || "Dashboard";
+      document.getElementById("breadcrumbSection").textContent = titles[name] || "Dashboard";
+    }
+
+    // nav click handlers
+    document.querySelectorAll(".nav a").forEach(a => {
+      a.addEventListener("click", () => {
+        showSection(a.dataset.section);
+        if (a.dataset.section === "requests") loadPendingHelpers();
+      });
+    });
+
+    // --- API ---
+    async function apiFetch(url, options = {}) {
+      const headers = { ...getToken(), ...(options.headers || {}) };
+      if (options.body !== undefined) {
+        if (typeof options.body === "object" && !(options.body instanceof FormData)) {
+          headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(options.body);
+        } else if (typeof options.body === "string") {
+          headers["Content-Type"] = "application/json";
+        }
+      }
+      const res = await fetch("http://localhost:5000" + url, { ...options, headers });
+      return res.json();
+    }
+
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    function fmtDate(d) {
+      if (!d) return "-";
+      try { return new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }); }
+      catch(e) { return d; }
+    }
+
+    function skeletonRows(count, cols) {
+      return Array.from({ length: count }, () =>
+        `<tr>${Array.from({ length: cols }, () => '<td><div class="skeleton" style="width:' + (40 + Math.random() * 60) + '%">&nbsp;</div></td>').join("")}</tr>`
+      ).join("");
+    }
+
+    // --- DASHBOARD ---
+    async function loadStats() {
+      document.getElementById("statUsers").textContent = "...";
+      document.getElementById("statBookings").textContent = "...";
+      document.getElementById("statHelpers").textContent = "...";
+      document.getElementById("statPending").textContent = "...";
+      document.getElementById("statCompleted").textContent = "...";
+      document.getElementById("statCancelled").textContent = "...";
+      const data = await apiFetch("/admin/stats");
+      if (data.totalUsers !== undefined) {
+        document.getElementById("statUsers").textContent = data.totalUsers;
+        document.getElementById("statBookings").textContent = data.totalBookings;
+        document.getElementById("statHelpers").textContent = data.totalHelpers;
+        document.getElementById("statPending").textContent = data.pendingBookings;
+        document.getElementById("statCompleted").textContent = data.completedBookings;
+        document.getElementById("statCancelled").textContent = data.cancelledBookings;
+        const badge = document.getElementById("pendingBadge");
+        if (badge) {
+          badge.textContent = data.pendingHelpers || 0;
+          badge.style.display = data.pendingHelpers > 0 ? "inline" : "none";
+        }
+      }
+    }
+
+    // --- USERS ---
+    async function loadUsers() {
+      const tbody = document.getElementById("usersBody");
+      tbody.innerHTML = skeletonRows(4, 6);
+      const data = await apiFetch("/admin/users");
+      if (Array.isArray(data)) { allUsers = data; renderUsers(); }
+    }
+
+    function renderUsers() {
+      const q = document.getElementById("usersSearch").value.toLowerCase();
+      const filtered = allUsers.filter(u =>
+        u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || (u.phone || "").includes(q)
+      );
+      document.getElementById("usersCount").textContent = filtered.length + " total";
+      const tbody = document.getElementById("usersBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">&#128101;</div>No users found</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td><strong>${esc(u.name)}</strong></td>
+          <td style="font-size:12px;">${esc(u.email)}</td>
+          <td>${esc(u.phone || "-")}</td>
+          <td><span class="status-badge ${u.role === 'admin' ? 'Completed' : 'Pending'}">${u.role || "user"}</span></td>
+          <td style="font-family:monospace;font-size:11px;color:rgba(255,255,255,0.3);">${esc(u.adminId || "-")}</td>
+          <td>${u.role !== "admin"
+            ? `<button class="btn btn-sm btn-danger" onclick="confirmDeleteUser('${u._id}','${esc(u.name)}')">Delete</button>`
+            : '<span class="text-muted">Protected</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function confirmDeleteUser(id, name) {
+      showConfirm("Delete User", 'Delete "' + name + '" and all their data? This cannot be undone.', async () => {
+        const data = await apiFetch("/admin/users/" + id, { method: "DELETE" });
+        if (data.success) { showToast("User deleted", "success"); loadUsers(); loadStats(); }
+        else { showToast("Failed to delete user", "error"); }
+      }, "Delete");
+    }
+
+    // --- BOOKINGS ---
+    async function loadBookings() {
+      const tbody = document.getElementById("bookingsBody");
+      tbody.innerHTML = skeletonRows(4, 7);
+      const data = await apiFetch("/admin/bookings");
+      if (Array.isArray(data)) { allBookings = data; renderBookings(); }
+    }
+
+    function renderBookings() {
+      const q = document.getElementById("bookingsSearch").value.toLowerCase();
+      const filtered = allBookings.filter(b =>
+        b.customerName.toLowerCase().includes(q) ||
+        b.service.toLowerCase().includes(q) ||
+        (b.helperName || "").toLowerCase().includes(q) ||
+        (b.phone || "").includes(q)
+      );
+      document.getElementById("bookingsCount").textContent = filtered.length + " total";
+      const tbody = document.getElementById("bookingsBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">&#128203;</div>No bookings found</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(b => {
+        const statusClass = (b.status || "Pending").replace(/\s+/g, "-");
+        return `<tr>
+          <td><a class="customer-link" onclick="showBookingDetail('${b._id}')">${esc(b.customerName)}</a></td>
+          <td>${esc(b.service)}</td>
+          <td>${esc(b.helperName || "-")}</td>
+          <td style="font-size:11.5px;">${fmtDate(b.bookingDate)}</td>
+          <td>&#8377;${Number(b.totalAmount || 0).toLocaleString()}</td>
+          <td><span class="status-badge ${statusClass}" id="badge-${b._id}">${b.status || "Pending"}</span></td>
+          <td style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+            <select class="status-select" data-id="${b._id}" onchange="updateBookingStatus(this)">
+              ${["Pending","Confirmed","In Progress","Completed","Cancelled"].map(s =>
+                `<option value="${s}" ${b.status === s ? "selected" : ""}>${s}</option>`
+              ).join("")}
+            </select>
+            <button class="btn btn-sm btn-danger" onclick="confirmDeleteBooking('${b._id}','${esc(b.customerName)}')">&#128465;</button>
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function updateBookingStatus(sel) {
+      const id = sel.dataset.id;
+      const status = sel.value;
+      sel.classList.add("status-updating");
+      const originalVal = Array.from(sel.options).find(o => o.selected).value;
+      const data = await apiFetch("/admin/bookings/" + id + "/status", { method: "PUT", body: { status } });
+      sel.classList.remove("status-updating");
+      if (data.success) {
+        showToast("Status updated to " + status, "success");
+        const badge = document.getElementById("badge-" + id);
+        if (badge) {
+          const statusClass = status.replace(/\s+/g, "-");
+          badge.className = "status-badge " + statusClass;
+          badge.textContent = status;
+        }
+        loadStats();
+      } else {
+        showToast(data.message || "Failed to update status", "error");
+        loadBookings();
+      }
+    }
+
+    function confirmDeleteBooking(id, name) {
+      showConfirm("Delete Booking", 'Delete booking for "' + name + '"? This cannot be undone.', async () => {
+        const data = await apiFetch("/admin/bookings/" + id, { method: "DELETE" });
+        if (data.success) { showToast("Booking deleted", "success"); loadBookings(); loadStats(); }
+        else { showToast("Failed to delete booking", "error"); }
+      }, "Delete");
+    }
+
+    function showBookingDetail(id) {
+      const b = allBookings.find(x => x._id === id);
+      if (!b) return;
+      document.getElementById("bookingDetailSub").textContent = "Booking #" + id.slice(-6).toUpperCase();
+      const hist = (b.statusHistory || []).map(h =>
+        '<div style="display:flex;align-items:center;gap:8px;padding:2px 0;"><span class="status-badge ' + (h.status.replace(/\s+/g,"-")) + '">' + esc(h.status) + '</span><span class="text-muted">' + fmtDate(h.timestamp) + '</span></div>'
+      ).join("");
+      document.getElementById("bookingDetailContent").innerHTML = `
+        <div class="field"><span class="field-label">Customer</span><span class="field-value">${esc(b.customerName)}</span></div>
+        <div class="field"><span class="field-label">Phone</span><span class="field-value">${esc(b.phone)}</span></div>
+        <div class="field"><span class="field-label">Service</span><span class="field-value">${esc(b.service)}</span></div>
+        <div class="field"><span class="field-label">Helper</span><span class="field-value">${esc(b.helperName || "-")}</span></div>
+        <div class="field"><span class="field-label">Location</span><span class="field-value">${esc(b.location || "-")}</span></div>
+        <div class="field"><span class="field-label">Address</span><span class="field-value">${esc(b.address || "-")}</span></div>
+        <div class="field"><span class="field-label">Issue</span><span class="field-value">${esc(b.issue || "-")}</span></div>
+        <div class="field"><span class="field-label">Date</span><span class="field-value">${esc(b.bookingDate || "-")} at ${esc(b.bookingTime || "-")}</span></div>
+        <div class="field"><span class="field-label">Amount</span><span class="field-value">&#8377;${Number(b.totalAmount || 0).toLocaleString()}</span></div>
+        <div class="field"><span class="field-label">Current</span><span class="field-value"><span class="status-badge ${(b.status||"Pending").replace(/\s+/g,"-")}">${b.status || "Pending"}</span></span></div>
+        <hr class="divider">
+        <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.4);margin-bottom:6px;">STATUS HISTORY</div>
+        ${hist || '<div class="text-muted">No history</div>'}
+      `;
+      document.getElementById("bookingDetailModal").classList.add("show");
+    }
+
+    function hideBookingDetail() {
+      document.getElementById("bookingDetailModal").classList.remove("show");
+    }
+
+    function refreshBookings() {
+      const btn = document.getElementById("refreshBookingsBtn");
+      btn.textContent = "\u21BB";
+      btn.style.animation = "spin 0.6s linear";
+      loadBookings().then(() => {
+        btn.textContent = "\u21BB";
+        btn.style.animation = "";
+      });
+    }
+
+    // --- HELPERS ---
+    async function loadHelpers() {
+      const tbody = document.getElementById("helpersBody");
+      tbody.innerHTML = skeletonRows(4, 7);
+      const data = await apiFetch("/admin/helpers");
+      if (Array.isArray(data)) { allHelpers = data; renderHelpers(); }
+    }
+
+    function renderHelpers() {
+      document.getElementById("helpersCount").textContent = allHelpers.length + " total";
+      const tbody = document.getElementById("helpersBody");
+      if (allHelpers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">&#128188;</div>No helpers found</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = allHelpers.map(h => `
+        <tr>
+          <td><strong>${esc(h.name)}</strong></td>
+          <td>${esc(h.service)}</td>
+          <td>${esc(h.location || "-")}</td>
+          <td>&#8377;${Number(h.price || 0).toLocaleString()}</td>
+          <td>${esc(h.phone || "-")}</td>
+          <td>${esc(h.experience || "-")}</td>
+          <td><span class="status-badge ${h.approved ? 'Completed' : 'Pending'}">${h.approved ? 'Approved' : 'Pending'}</span></td>
+          <td><button class="btn btn-sm btn-danger" onclick="confirmDeleteHelper('${h._id}','${esc(h.name)}')">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function showAddHelper() {
+      ["helperName","helperService","helperLocation","helperPrice","helperPhone","helperExperience","helperImage"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("addHelperModal").classList.add("show");
+      document.getElementById("helperName").focus();
+    }
+
+    function hideAddHelper() {
+      document.getElementById("addHelperModal").classList.remove("show");
+    }
+
+    async function addHelper() {
+      const body = {
+        name: document.getElementById("helperName").value.trim(),
+        service: document.getElementById("helperService").value.trim(),
+        location: document.getElementById("helperLocation").value.trim(),
+        price: parseFloat(document.getElementById("helperPrice").value) || 0,
+        phone: document.getElementById("helperPhone").value.trim(),
+        experience: document.getElementById("helperExperience").value.trim(),
+        image: document.getElementById("helperImage").value.trim() || undefined
+      };
+      if (!body.name || !body.service) return showToast("Name and service are required", "error");
+      const btn = document.getElementById("addHelperSubmit");
+      btn.disabled = true;
+      btn.textContent = "Adding...";
+      const data = await apiFetch("/admin/helpers", { method: "POST", body });
+      btn.disabled = false;
+      btn.textContent = "Add Helper";
+      if (data.success) { showToast("Helper added", "success"); hideAddHelper(); loadHelpers(); loadStats(); }
+      else { showToast("Failed to add helper", "error"); }
+    }
+
+    function confirmDeleteHelper(id, name) {
+      showConfirm("Delete Helper", 'Delete "' + name + '"? This cannot be undone.', async () => {
+        const data = await apiFetch("/admin/helpers/" + id, { method: "DELETE" });
+        if (data.success) { showToast("Helper deleted", "success"); loadHelpers(); loadStats(); }
+        else { showToast("Failed to delete helper", "error"); }
+      }, "Delete");
+    }
+
+    // --- PENDING HELPERS ---
+    async function loadPendingHelpers() {
+      const tbody = document.getElementById("pendingBody");
+      tbody.innerHTML = skeletonRows(4, 8);
+      const data = await apiFetch("/admin/helpers/pending");
+      if (Array.isArray(data)) { allPending = data; renderPendingHelpers(); }
+    }
+
+    function renderPendingHelpers() {
+      document.getElementById("pendingCount").textContent = allPending.length + " pending";
+      const tbody = document.getElementById("pendingBody");
+      if (allPending.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">&#128221;</div>No pending requests</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = allPending.map(h => `
+        <tr>
+          <td><strong>${esc(h.name)}</strong></td>
+          <td>${esc(h.service)}</td>
+          <td>${esc(h.location || "-")}</td>
+          <td>&#8377;${Number(h.price || 0).toLocaleString()}</td>
+          <td>${esc(h.phone || "-")}</td>
+          <td>${esc(h.experience || "-")}</td>
+          <td style="font-size:11.5px;">${fmtDate(h.createdAt)}</td>
+          <td style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-success" onclick="approveHelper('${h._id}','${esc(h.name)}')">&#10003; Approve</button>
+            <button class="btn btn-sm btn-danger" onclick="rejectHelper('${h._id}','${esc(h.name)}')">&#10007; Reject</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function approveHelper(id, name) {
+      showConfirm("Approve Helper", 'Approve "' + name + '" as a service provider?', async () => {
+        const data = await apiFetch("/admin/helpers/" + id + "/approve", { method: "PUT" });
+        if (data.success) {
+          showToast(name + " approved successfully", "success");
+          loadPendingHelpers();
+          loadHelpers();
+          loadStats();
+        } else {
+          showToast("Failed to approve helper", "error");
+        }
+      }, "Approve");
+      document.getElementById("confirmActionBtn").className = "btn btn-success";
+      document.getElementById("confirmActionBtn").textContent = "Approve";
+    }
+
+    async function rejectHelper(id, name) {
+      showConfirm("Reject Helper Request", 'Reject and delete the request from "' + name + '"?', async () => {
+        const data = await apiFetch("/admin/helpers/" + id + "/reject", { method: "DELETE" });
+        if (data.success) {
+          showToast("Request from " + name + " rejected", "success");
+          loadPendingHelpers();
+          loadStats();
+        } else {
+          showToast("Failed to reject request", "error");
+        }
+      }, "Reject");
+      document.getElementById("confirmActionBtn").className = "btn btn-danger";
+      document.getElementById("confirmActionBtn").textContent = "Reject";
+    }
+
+    // --- WORKERS ---
+    async function loadWorkers() {
+      const tbody = document.getElementById("workersBody");
+      tbody.innerHTML = skeletonRows(4, 9);
+      const data = await apiFetch("/admin/workers");
+      if (Array.isArray(data)) { allWorkers = data; renderWorkers(); }
+    }
+
+    function renderWorkers() {
+      const q = document.getElementById("workersSearch").value.toLowerCase();
+      const filtered = allWorkers.filter(w =>
+        (w.Name || "").toLowerCase().includes(q) ||
+        (w.Profession || "").toLowerCase().includes(q) ||
+        (w.Locality || "").toLowerCase().includes(q)
+      );
+      document.getElementById("workersCount").textContent = filtered.length + " total";
+      const tbody = document.getElementById("workersBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state"><div class="empty-icon">&#128295;</div>No workers found</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(w => {
+        const v = (w.Verified || "").toLowerCase() === "yes" ? "Y" : "N";
+        return `<tr>
+          <td><strong>${esc(w.Name)}</strong></td>
+          <td>${esc(w.Profession)}</td>
+          <td>${esc(w.Locality)}</td>
+          <td>${esc(w["Contact No."] || "-")}</td>
+          <td style="font-size:11.5px;">${esc(w["Email-ID"] || "-")}</td>
+          <td>${esc(w.Experience || "-")}</td>
+          <td>${esc(w.Rating || "-")}</td>
+          <td>${esc(w.JobsCompleted || "0")}</td>
+          <td><span class="status-badge ${v}">${v === "Y" ? "Verified" : "Unverified"}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    // --- REFRESH ALL ---
+    function refreshAll() {
+      showToast("Refreshing data...", "info");
+      Promise.all([loadStats(), loadUsers(), loadBookings(), loadHelpers(), loadWorkers(), loadPendingHelpers()])
+        .then(() => showToast("Data refreshed", "success"));
+    }
+
+    // --- INIT ---
+    async function init() {
+      const stored = localStorage.getItem("fixit_admin");
+      if (!stored) { window.location.href = "admin-login.html"; return; }
+      try { adminData = JSON.parse(stored); } catch(e) { window.location.href = "admin-login.html"; return; }
+
+      document.getElementById("adminName").textContent = adminData.name;
+      document.getElementById("adminAvatar").textContent = adminData.name.charAt(0).toUpperCase();
+      document.getElementById("adminInfo") && (document.getElementById("adminInfo").textContent = adminData.name + " (" + adminData.adminId + ")");
+
+      const sessionToken = sessionStorage.getItem("fixit_admin_token");
+      if (sessionToken) { adminData._token = sessionToken; }
+      else {
+        const pw = prompt("Enter your admin password to access the dashboard:");
+        if (!pw) { adminLogout(); return; }
+        adminData._token = pw;
+        sessionStorage.setItem("fixit_admin_token", pw);
+      }
+
+      await Promise.all([loadStats(), loadUsers(), loadBookings(), loadHelpers(), loadWorkers(), loadPendingHelpers()]);
+    }
+
+    init();
+  </script>
+</body>
+</html>

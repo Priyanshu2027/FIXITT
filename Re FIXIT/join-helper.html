@@ -1,0 +1,283 @@
+<style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+   }
+
+   body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+   }
+
+   #helperForm {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      animation: slideUp 0.5s ease-out;
+   }
+
+   @keyframes slideUp {
+      from {
+         opacity: 0;
+         transform: translateY(30px);
+      }
+      to {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+
+   #helperForm::before {
+      content: '';
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px 12px 0 0;
+      margin: -50px -40px 30px -40px;
+   }
+
+   input[type="text"],
+   input[type="number"],
+   input[type="file"],
+   select {
+      width: 100%;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background-color: #f8f9fa;
+   }
+
+   input[type="text"]:focus,
+   input[type="number"]:focus,
+   input[type="file"]:focus,
+   select:focus {
+      outline: none;
+      border-color: #667eea;
+      background-color: white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+   }
+
+   input[type="text"]::placeholder,
+   input[type="number"]::placeholder {
+      color: #999;
+   }
+
+   select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 20px;
+      padding-right: 40px;
+   }
+
+   input[type="file"]::file-selector-button {
+      padding: 8px 16px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-right: 10px;
+      transition: background 0.3s ease;
+   }
+
+   input[type="file"]::file-selector-button:hover {
+      background: #764ba2;
+   }
+
+   button[type="submit"] {
+      width: 100%;
+      padding: 14px 24px;
+      margin-top: 24px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+   }
+
+   button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+   }
+
+   button[type="submit"]:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+   }
+
+   #formMessage.success {
+      display: block !important;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+   }
+
+   #formMessage.info {
+      display: block !important;
+      background: #e3f2fd;
+      color: #1565c0;
+      border: 1px solid #90caf9;
+   }
+
+   #formMessage.error {
+      display: block !important;
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+   }
+
+   @media (max-width: 600px) {
+      #helperForm {
+         padding: 30px 20px;
+      }
+
+      #helperForm::before {
+         margin: -30px -20px 20px -20px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="file"],
+      select {
+         padding: 12px 14px;
+         font-size: 14px;
+      }
+
+      button[type="submit"] {
+         padding: 12px 20px;
+         font-size: 14px;
+      }
+   }
+</style>
+
+<form id="helperForm">
+
+<input id="name"
+       type="text"
+       placeholder="Full Name"
+       required>
+
+<select id="service" required>
+   <option value="">Select Service</option>
+   <option>Plumber</option>
+   <option>Electrician</option>
+   <option>Cleaner</option>
+   <option>Painter</option>
+   <option>Carpenter</option>
+</select>
+
+<input id="price"
+       type="number"
+       placeholder="Price"
+       required>
+
+<input id="location"
+       type="text"
+       placeholder="Location"
+       required>
+
+<input id="phone"
+       type="text"
+       placeholder="Phone Number"
+       required>
+
+<input id="experience"
+       type="text"
+       placeholder="Experience"
+       required>
+
+<button type="submit">
+   Register
+</button>
+
+<div id="formMessage" style="display:none; margin-top:16px; padding:14px 16px; border-radius:8px; font-size:14px; text-align:center; font-weight:500;"></div>
+
+</form>
+
+</form>
+
+<script>
+
+const msgEl = document.getElementById("formMessage");
+
+function showMessage(text, type) {
+  msgEl.className = type;
+  msgEl.textContent = text;
+  msgEl.style.display = "block";
+}
+
+document
+.getElementById("helperForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    showMessage("Submitting your request...", "info");
+
+    const helperData = {
+
+        name: document.getElementById("name").value,
+        service: document.getElementById("service").value,
+        price: document.getElementById("price").value,
+        location: document.getElementById("location").value,
+        phone: document.getElementById("phone").value,
+        experience: document.getElementById("experience").value
+
+    };
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/helpers",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(helperData)
+            }
+        );
+
+        const data = await response.json();
+
+        if (data.success) {
+          showMessage(data.message, "success");
+        } else {
+          showMessage(data.message || "Error submitting request", "error");
+        }
+
+        document.getElementById("helperForm").reset();
+
+    } catch(error) {
+
+        console.log(error);
+        showMessage("Error connecting to server. Please try again.", "error");
+
+    }
+
+});
+
+</script>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+    }
+
+    .container{
+      width:400px;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:30px;
+      color:#222;
+      font-size:32px;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:15px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      outline:none;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border-color:#0077ff;
+      box-shadow:0 0 5px rgba(0,119,255,0.3);
+    }
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#0077ff;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#005ad1;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Login</h2>
+
+    <div class="input-group">
+      <input type="email" id="loginEmail" placeholder="Enter Email">
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="loginPassword" placeholder="Enter Password">
+    </div>
+
+    <button class="btn" onclick="loginUser()">Login</button>
+
+  </div>
+
+  <script>
+
+    async function loginUser(){
+
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const response = await fetch("http://localhost:5000/login",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          email,
+          password
+        })
+      });
+
+      const data = await response.json();
+
+      alert(data.message);
+    }
+
+  </script>
+
+</body>
+</html>

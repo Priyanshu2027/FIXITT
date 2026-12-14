@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIXIT - Find Trusted Local Helpers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    section { position: relative; z-index: 1; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 8%;
+      background: rgba(15,23,42,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .logo { font-size: 26px; font-weight: 800; color: #fff; text-decoration: none; }
+    .logo span { color: #0077ff; }
+
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-btn {
+      padding: 10px 26px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #0077ff, #005ad1);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+      font-family: inherit;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,119,255,0.4); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 8% 60px;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(0,119,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(0,198,255,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 40%);
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(0,119,255,0.06) 0%, transparent 50%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroGlow {
+      from { transform: translate(0, 0); }
+      to { transform: translate(5%, 5%); }
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text { flex: 1; min-width: 300px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background: rgba(0,119,255,0.15);
+      border: 1px solid rgba(0,119,255,0.25);
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #60a5fa;
+      margin-bottom: 24px;
+    }
+
+    .hero-text h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(135deg, #0077ff, #00c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 34px;
+      background: linear-gradient(135deg, #0077ff, #005ad1);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+      box-shadow: 0 4px 20px rgba(0,119,255,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(0,119,255,0.5); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 34px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+    }
+    .btn-outline:hover { border-color: #0077ff; background: rgba(0,119,255,0.1); }
+
+    .hero-visual { flex: 1; min-width: 300px; text-align: center; }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(0,119,255,0.1), rgba(0,198,255,0.05));
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 40px;
+      position: relative;
+    }
+
+    .hero-illustration .big-num {
+      font-size: 80px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0077ff, #00c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .hero-illustration p { color: rgba(255,255,255,0.4); font-size: 14px; margin-top: 8px; }
+
+    /* ===== STATS ===== */
+    .stats {
+      padding: 80px 8%;
+      background: linear-gradient(180deg, #0f172a, #111f33);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-item .stat-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .stat-item .stat-number {
+      font-size: 48px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,0.6));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    .stat-item .stat-label {
+      font-size: 16px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .stat-item .stat-stars {
+      font-size: 20px;
+      color: #f59e0b;
+      margin-top: 4px;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials {
+      padding: 100px 8%;
+      background: #111f33;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 16px;
+      margin-bottom: 48px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 32px;
+      transition: 0.3s;
+    }
+
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-card .stars {
+      color: #f59e0b;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card blockquote {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial-card .author .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0077ff, #00c6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .testimonial-card .author .name { font-weight: 600; font-size: 14px; }
+    .testimonial-card .author .role { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+    /* ===== CTA ===== */
+    .cta {
+      padding: 80px 8%;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a, #1e3a5f, #0f172a);
+    }
+
+    .cta h2 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 32px;
+      font-size: 17px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 32px 8%;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.25);
+      font-size: 13px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 14px 5%; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 5% 40px; }
+      .hero-content { flex-direction: column; }
+      .hero-text h1 { font-size: 36px; }
+      .hero-illustration .big-num { font-size: 56px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 32px; }
+      .stat-item .stat-number { font-size: 38px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 28px; }
+      .cta h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo"><span>FIXIT</span></a>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#stats">Stats</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="index%20(5).html">Services</a>
+    </div>
+    <a href="login_page1.html" class="nav-btn">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">&#9733; Trusted by 10,000+ customers</div>
+        <h1>Find Trusted <span>Local Helpers</span> Near You</h1>
+        <p>
+          Instantly connect with verified plumbers, electricians, cleaners,
+          carpenters and more. Book in seconds, not days.
+        </p>
+        <div class="hero-buttons">
+          <a href="login_page1.html" class="btn-primary">&#8594; Get Started</a>
+          <a href="index%20(5).html" class="btn-outline">Browse Services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <div class="big-num">35+</div>
+          <p>Professional helpers ready to serve you</p>
+          <div style="margin-top:24px;display:flex;justify-content:center;gap:12px;font-size:14px;color:rgba(255,255,255,0.3);">
+            <span>&#10003; Verified</span>
+            <span>&#9733; 4.8 Avg</span>
+            <span>&#9881; 500+ Jobs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-icon">&#128230;</div>
+        <div class="stat-number" id="statBookings">0</div>
+        <div class="stat-label">Bookings Completed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">&#128170;</div>
+        <div class="stat-number" id="statHelpers">0</div>
+        <div class="stat-label">Verified Professionals</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">&#9733;</div>
+        <div class="stat-number" id="statRating">0</div>
+        <div class="stat-label">Average Rating</div>
+        <div class="stat-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-sub">Real reviews from real people who used FIXIT</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Booked a plumber through FIXIT and he arrived within 30 minutes. Fixed the leak perfectly. Highly recommend!"</blockquote>
+        <div class="author">
+          <div class="avatar">RK</div>
+          <div><div class="name">Rahul K.</div><div class="role">Greater Noida</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"I was sceptical at first, but the electrician was professional, on time, and did a fantastic job. Great platform."</blockquote>
+        <div class="author">
+          <div class="avatar">PS</div>
+          <div><div class="name">Priya S.</div><div class="role">Delhi</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"FIXIT made it so easy to find a cleaner for my home. Transparent pricing and no hassle. Will use again."</blockquote>
+        <div class="author">
+          <div class="avatar">AV</div>
+          <div><div class="name">Amit V.</div><div class="role">Noida</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Get Things Fixed?</h2>
+    <p>Join thousands of happy customers. Book a trusted helper in under a minute.</p>
+    <a href="login_page1.html" class="btn-primary">&#8594; Get Started Now</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>&copy; 2026 FIXIT. All rights reserved.</footer>
+
+  <script>
+    // Animated counter
+    function animateCounter(el, target, suffix) {
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(interval);
+        }
+        el.textContent = current.toLocaleString() + suffix;
+      }, 25);
+    }
+
+    // Intersection Observer for stats
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(document.getElementById("statBookings"), 10250, "+");
+          animateCounter(document.getElementById("statHelpers"), 525, "+");
+          animateCounter(document.getElementById("statRating"), 48, "");
+          setTimeout(() => {
+            document.getElementById("statRating").textContent = "4.8";
+          }, 1600);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+
+    observer.observe(document.getElementById("stats"));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute("href"));
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>

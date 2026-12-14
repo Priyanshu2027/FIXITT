@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ | FIXIT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+    :root{
+      --bg:#f5f7fb;--bg-card:#fff;--text-primary:#222;--text-muted:#666;
+      --border-light:rgba(0,0,0,0.08);--accent:#0077ff;
+    }
+    body.dark-mode{
+      --bg:#0f172a;--bg-card:#1e293b;--text-primary:#f1f5f9;--text-muted:#94a3b8;
+      --border-light:rgba(255,255,255,0.08);
+    }
+    body{background:var(--bg);color:var(--text-primary);min-height:100vh;display:flex;flex-direction:column;}
+    .container{max-width:800px;margin:0 auto;padding:40px 20px;flex:1;width:100%;}
+    .header{text-align:center;margin-bottom:40px;}
+    .header h1{font-size:32px;font-weight:800;margin-bottom:6px;}
+    .header h1 span{color:var(--accent);}
+    .header p{color:var(--text-muted);font-size:15px;}
+    .faq-item{border:1px solid var(--border-light);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--bg-card);transition:0.2s;}
+    .faq-question{width:100%;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border:none;background:none;font-size:15px;font-weight:600;color:var(--text-primary);cursor:pointer;text-align:left;gap:12px;}
+    .faq-question:hover{background:rgba(0,119,255,0.04);}
+    .faq-question .icon{font-size:12px;color:var(--text-muted);transition:0.25s;flex-shrink:0;}
+    .faq-item.open .faq-question .icon{transform:rotate(180deg);}
+    .faq-answer{padding:0 20px 16px;font-size:14px;color:var(--text-muted);line-height:1.7;display:none;}
+    .faq-item.open .faq-answer{display:block;}
+    .back{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);text-decoration:none;font-size:14px;margin-bottom:24px;transition:0.2s;}
+    .back:hover{color:var(--accent);}
+    .theme-btn{position:fixed;top:20px;right:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border-light);background:var(--bg-card);color:var(--text-primary);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:0.2s;z-index:10;}
+    .theme-btn:hover{border-color:var(--accent);}
+    footer{text-align:center;padding:24px 20px;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border-light);}
+  </style>
+</head>
+<body>
+  <button class="theme-btn" onclick="toggleFaqTheme()" id="faqThemeBtn">&#9790;</button>
+  <div class="container">
+    <a href="index%20(5).html" class="back">&larr; Back to Home</a>
+    <div class="header">
+      <h1>FI<span>XI</span>T Help Center</h1>
+      <p>Find answers to common questions</p>
+    </div>
+
+    <div class="faq-item open">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I book a service? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Browse our list of verified helpers, select the one you need, click "Book Now", fill in your details, and confirm your booking. You'll receive a confirmation instantly.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Are the workers verified? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Yes, every worker on FIXIT goes through a background check and identity verification before they can offer their services on our platform.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I cancel or reschedule a booking? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Yes! Go to "My Bookings", find the booking you want to change, and use the Cancel or Reschedule buttons. Cancelled or completed bookings cannot be rescheduled.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I pay for the service? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Payment is made directly after the service is completed. We are working on integrating online payment options for a seamless experience.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What if I have a complaint about a helper? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">You can reach out to us via the Contact section on our homepage or email us at support@fixit.in. We take every complaint seriously.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How can I join as a helper? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Click "Join Now" on the homepage or visit the Join as Helper page directly. Fill in your details and our team will review your application.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is there a mobile app available? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">Our mobile app is currently under development and will be launching soon! Stay tuned for updates.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What areas do you serve? <span class="icon">&#9660;</span>
+      </button>
+      <div class="faq-answer">We currently serve Greater Noida, Noida, Delhi, Gurgaon, and surrounding areas. We're expanding to more cities every month.</div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 FIXIT. All rights reserved.</footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("open");
+    }
+
+    function toggleFaqTheme() {
+      document.body.classList.toggle("dark-mode");
+      const btn = document.getElementById("faqThemeBtn");
+      const isDark = document.body.classList.contains("dark-mode");
+      btn.innerHTML = isDark ? "\u2600" : "\u2630";
+      localStorage.setItem("faq_theme", isDark ? "dark" : "light");
+    }
+
+    (function initFaqTheme() {
+      const saved = localStorage.getItem("faq_theme") || localStorage.getItem("theme");
+      const btn = document.getElementById("faqThemeBtn");
+      const isDark = saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme:dark)").matches);
+      if (isDark) { document.body.classList.add("dark-mode"); if (btn) btn.innerHTML = "\u2600"; }
+    })();
+  </script>
+</body>
+</html>

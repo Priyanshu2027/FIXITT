@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Bookings - FIXIT</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fb;
+      min-height: 100vh;
+      color: #1f2937;
+    }
+
+    nav {
+      background: white;
+      padding: 0 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0077ff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4b5563;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover { color: #0077ff; }
+
+    .nav-right{display:flex;align-items:center;gap:12px;}
+
+    .user-badge{
+      display:flex;align-items:center;gap:8px;
+    }
+
+    .user-badge .avatar{
+      width:32px;height:32px;border-radius:50%;
+      background:linear-gradient(135deg,#0077ff,#00c6ff);
+      color:#fff;display:flex;align-items:center;
+      justify-content:center;font-weight:700;font-size:13px;
+    }
+
+    .user-badge .uname{
+      font-size:13px;font-weight:600;color:#1f2937;
+    }
+
+    .logout-btn{
+      background:none;border:none;color:#9ca3af;
+      cursor:pointer;font-size:16px;padding:4px;transition:0.3s;
+    }
+
+    .logout-btn:hover{color:#ef4444;}
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 5%;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    /* Phone Lookup */
+    .lookup-box {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .lookup-box h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .lookup-input-group {
+      display: flex;
+      gap: 12px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .lookup-input-group input {
+      flex: 1;
+      padding: 14px 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .lookup-input-group input:focus {
+      outline: none;
+      border-color: #0077ff;
+      box-shadow: 0 0 0 4px rgba(0,119,255,0.1);
+    }
+
+    .lookup-input-group button {
+      padding: 14px 28px;
+      background: #0077ff;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+    }
+
+    .lookup-input-group button:hover {
+      background: #005ad1;
+    }
+
+    .lookup-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .lookup-msg.error { color: #dc2626; }
+    .lookup-msg.success { color: #16a34a; }
+
+    /* Booking Card */
+    .booking-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      border-left: 5px solid #d1d5db;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .booking-header .info h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .booking-header .info .meta {
+      font-size: 14px;
+      color: #6b7280;
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+
+    .booking-header .info .meta strong {
+      color: #374151;
+    }
+
+    .booking-header .status-price {
+      text-align: right;
+    }
+
+    .booking-header .status-price .price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0077ff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-confirmed { background: #dbeafe; color: #1e40af; }
+    .badge-progress { background: #e0e7ff; color: #3730a3; }
+    .badge-completed { background: #d1fae5; color: #065f46; }
+    .badge-cancelled { background: #fee2e2; color: #991b1b; }
+
+    /* Status Timeline */
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 16px 0;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .timeline-step {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .timeline-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .timeline-dot.active { background: #0077ff; color: white; }
+    .timeline-dot.done { background: #10b981; color: white; }
+    .timeline-dot.pending { background: #e5e7eb; color: #9ca3af; }
+    .timeline-dot.cancelled { background: #ef4444; color: white; }
+
+    .timeline-label {
+      font-size: 11px;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .timeline-connector {
+      width: 30px;
+      height: 3px;
+      background: #e5e7eb;
+      margin: 0 4px;
+      border-radius: 2px;
+    }
+
+    .timeline-connector.done { background: #10b981; }
+
+    /* Actions */
+    .booking-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+    }
+
+    .btn-cancel { background: #fee2e2; color: #dc2626; }
+    .btn-cancel:hover { background: #fecaca; }
+    .btn-reschedule { background: #e8f0fe; color: #0077ff; }
+    .btn-reschedule:hover { background: #d4e4fd; }
+    .btn-rate { background: #fef3c7; color: #92400e; }
+    .btn-rate:hover { background: #fde68a; }
+    .btn-rate.done { background: #d1fae5; color: #065f46; pointer-events:none; }
+
+    /* Reschedule Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .modal .form-group {
+      margin-bottom: 16px;
+    }
+
+    .modal .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .modal .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .modal .form-group input:focus {
+      outline: none;
+      border-color: #0077ff;
+      box-shadow: 0 0 0 4px rgba(0,119,255,0.1);
+    }
+
+    .modal .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .modal .modal-actions .btn { flex: 1; }
+
+    .btn-primary { background: #0077ff; color: white; }
+    .btn-primary:hover { background: #005ad1; }
+    .btn-secondary { background: #f3f4f6; color: #4b5563; }
+    .btn-secondary:hover { background: #e5e7eb; }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #9ca3af;
+    }
+
+    .empty-state h3 {
+      font-size: 20px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      background: white;
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px 20px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: inherit;
+      color: #6b7280;
+    }
+
+    .tab:hover { color: #1f2937; }
+
+    .tab.active {
+      background: #0077ff;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,119,255,0.2);
+    }
+
+    .tab .count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .tab.active .count { background: rgba(255,255,255,0.25); color: white; }
+    .tab .count { background: #f3f4f6; color: #6b7280; }
+
+    /* History Detail */
+    .history-toggle {
+      background: none;
+      border: none;
+      color: #0077ff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: inherit;
+      transition: 0.3s;
+    }
+
+    .history-toggle:hover { color: #005ad1; }
+
+    .history-detail {
+      display: none;
+      background: #f9fafb;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .history-detail.open { display: block; }
+
+    .history-detail .entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .history-detail .entry:last-child { border-bottom: none; }
+
+    .history-detail .entry .h-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .history-detail .entry .h-info {
+      font-size: 13px;
+    }
+
+    .history-detail .entry .h-info .h-status {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .history-detail .entry .h-info .h-time {
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .lookup-input-group { flex-direction: column; }
+      .booking-header { flex-direction: column; }
+      .booking-header .status-price { text-align: left; }
+      .timeline { gap: 4px; }
+      .timeline-connector { width: 16px; }
+      .tabs { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index%20(5).html" class="logo">FIXIT</a>
+      <div class="nav-links">
+        <a href="index%20(5).html">Home</a>
+        <a href="my-bookings.html" style="color:#0077ff;font-weight:600;">Track Booking</a>
+      </div>
+      <div class="nav-right">
+        <div id="guestNav" style="display:flex;align-items:center;gap:8px;">
+          <a href="login_page1.html">Login</a>
+        </div>
+        <div id="userNav" style="display:none;align-items:center;gap:8px;">
+          <div class="user-badge">
+            <div class="avatar" id="userAvatar"></div>
+            <span class="uname" id="userName"></span>
+          </div>
+          <button class="logout-btn" onclick="handleLogout()" title="Logout">&#10140;</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <h1>My Bookings</h1>
+    <p class="subtitle" id="pageSubtitle">Enter your phone number to track, reschedule or cancel your bookings.</p>
+
+    <!-- Phone Lookup -->
+    <div class="lookup-box">
+      <h2>Find Your Bookings</h2>
+      <div class="lookup-input-group">
+        <input type="tel" id="phoneInput" placeholder="Enter your phone number" />
+        <button onclick="fetchBookings()">Search</button>
+      </div>
+      <div class="lookup-msg" id="lookupMsg"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" id="tabsContainer" style="display:none;">
+      <button class="tab active" data-tab="active" onclick="switchTab('active')">
+        Active <span class="count" id="activeCount">0</span>
+      </button>
+      <button class="tab" data-tab="history" onclick="switchTab('history')">
+        History <span class="count" id="historyCount">0</span>
+      </button>
+    </div>
+
+    <!-- Bookings List -->
+    <div id="bookingsList"></div>
+
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal" style="max-width:440px;">
+      <h2>Rate Your Service</h2>
+      <p style="color:#6b7280;margin-bottom:16px;font-size:14px;" id="reviewHelperName"></p>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="display:flex;gap:6px;justify-content:center;font-size:36px;cursor:pointer;" id="starContainer">
+          <span data-star="1" onclick="setRating(1)" style="color:#d1d5db;transition:0.2s;">&#9733;</span>
+          <span data-star="2" onclick="setRating(2)" style="color:#d1d5db;transition:0.2s;">&#9733;</span>
+          <span data-star="3" onclick="setRating(3)" style="color:#d1d5db;transition:0.2s;">&#9733;</span>
+          <span data-star="4" onclick="setRating(4)" style="color:#d1d5db;transition:0.2s;">&#9733;</span>
+          <span data-star="5" onclick="setRating(5)" style="color:#d1d5db;transition:0.2s;">&#9733;</span>
+        </div>
+        <div style="font-size:13px;color:#6b7280;margin-top:4px;" id="ratingLabel">Tap a star to rate</div>
+      </div>
+      <div class="form-group">
+        <textarea id="reviewComment" placeholder="Share your experience (optional)" rows="3" style="width:100%;padding:12px 16px;border:2px solid #e5e7eb;border-radius:10px;font-size:14px;font-family:inherit;resize:vertical;transition:0.3s;box-sizing:border-box;"></textarea>
+      </div>
+      <div class="lookup-msg" id="reviewMsg" style="text-align:center;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+        <button class="btn btn-primary" id="submitReviewBtn" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal-overlay" id="rescheduleModal">
+    <div class="modal">
+      <h2>Reschedule Booking</h2>
+      <div class="form-group">
+        <label>New Date</label>
+        <input type="date" id="newDate" />
+      </div>
+      <div class="form-group">
+        <label>New Time</label>
+        <input type="time" id="newTime" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeRescheduleModal()">Cancel</button>
+        <button class="btn btn-primary" id="confirmRescheduleBtn" onclick="confirmReschedule()">Confirm Reschedule</button>
+      </div>
+      <div class="lookup-msg" id="rescheduleMsg" style="margin-top:12px;text-align:center;"></div>
+    </div>
+  </div>
+
+  <script>
+    const API = "http://localhost:5000";
+    let currentBookings = [];
+
+    // AUTH
+
+    const userData = (() => {
+      try { return JSON.parse(localStorage.getItem("fixit_user")); }
+      catch(e) { return null; }
+    })();
+
+    function initUserNav(){
+      const guestNav = document.getElementById("guestNav");
+      const userNav = document.getElementById("userNav");
+      const subtitle = document.getElementById("pageSubtitle");
+
+      if (userData && userData.name) {
+        guestNav.style.display = "none";
+        userNav.style.display = "flex";
+        document.getElementById("userAvatar").textContent = userData.name.charAt(0).toUpperCase();
+        document.getElementById("userName").textContent = userData.name;
+        if (userData.phone) {
+          subtitle.textContent = "Showing bookings linked to your account.";
+          document.getElementById("phoneInput").value = userData.phone;
+          fetchBookings();
+        }
+      }
+    }
+
+    function handleLogout(){
+      localStorage.removeItem("fixit_user");
+      window.location.href = "index%20(5).html";
+    }
+
+    document.addEventListener("DOMContentLoaded", initUserNav);
+    let rescheduleTargetId = null;
+    let currentTab = "active";
+
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = "lookup-msg " + (type || "");
+    }
+
+    function isActive(b) {
+      return b.status !== "Completed" && b.status !== "Cancelled";
+    }
+
+    async function fetchBookings() {
+      const phone = document.getElementById("phoneInput").value.trim();
+      const msg = document.getElementById("lookupMsg");
+      const list = document.getElementById("bookingsList");
+
+      if (!phone) {
+        showMsg(msg, "Please enter your phone number.", "error");
+        return;
+      }
+
+      list.innerHTML = '<div class="loading">Loading your bookings...</div>';
+      showMsg(msg, "", "");
+
+      try {
+        const res = await fetch(`${API}/bookings?phone=${encodeURIComponent(phone)}`);
+        const data = await res.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          list.innerHTML = '<div class="empty-state"><h3>No bookings found</h3><p>We couldn\'t find any bookings with this phone number.</p></div>';
+          showMsg(msg, "", "");
+          document.getElementById("tabsContainer").style.display = "none";
+          return;
+        }
+
+        currentBookings = data;
+        showMsg(msg, `Found ${data.length} booking(s).`, "success");
+        updateTabCounts();
+        document.getElementById("tabsContainer").style.display = "flex";
+        switchTab("active");
+      } catch (err) {
+        console.log(err);
+        list.innerHTML = '<div class="empty-state"><h3>Server error</h3><p>Please make sure the server is running.</p></div>';
+        showMsg(msg, "Unable to reach server.", "error");
+      }
+    }
+
+    function updateTabCounts() {
+      const active = currentBookings.filter(isActive).length;
+      const history = currentBookings.length - active;
+      document.getElementById("activeCount").textContent = active;
+      document.getElementById("historyCount").textContent = history;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelector(`.tab[data-tab="${tab}"]`).classList.add("active");
+
+      const filtered = tab === "active"
+        ? currentBookings.filter(isActive)
+        : currentBookings.filter(b => !isActive(b));
+
+      renderBookings(filtered, tab);
+    }
+
+    function renderBookings(bookings, tab) {
+      const list = document.getElementById("bookingsList");
+      if (bookings.length === 0) {
+        list.innerHTML = tab === "active"
+          ? '<div class="empty-state"><h3>No active bookings</h3><p>All your bookings are completed or cancelled.</p></div>'
+          : '<div class="empty-state"><h3>No history yet</h3><p>Your completed and cancelled bookings will appear here.</p></div>';
+        return;
+      }
+      list.innerHTML = bookings.map(b => renderBookingCard(b)).join("");
+    }
+
+    function renderBookingCard(b) {
+      const statusClass = b.status.toLowerCase().replace(/\s+/g, '');
+      const borderColor = getStatusColor(b.status);
+      const historyEntries = b.statusHistory && b.statusHistory.length > 0 ? b.statusHistory : [];
+
+      return `
+        <div class="booking-card" style="border-left-color:${borderColor}">
+          <div class="booking-header">
+            <div class="info">
+              <h3>${b.helperName}</h3>
+              <p class="meta">
+                <strong>Service:</strong> ${b.service} &middot; <strong>Date:</strong> ${b.bookingDate} at ${b.bookingTime}<br>
+                <strong>Location:</strong> ${b.location} &middot; <strong>Address:</strong> ${b.address}<br>
+                ${b.issue ? '<strong>Issue:</strong> ' + b.issue + '<br>' : ''}
+                <strong>Customer:</strong> ${b.customerName} &middot; <strong>Phone:</strong> ${b.phone}
+              </p>
+            </div>
+            <div class="status-price">
+              <div class="price">₹${b.totalAmount}</div>
+              <span class="badge badge-${statusClass}">${b.status}</span>
+            </div>
+          </div>
+
+          ${renderTimeline(b)}
+
+          ${historyEntries.length > 0 ? `
+            <button class="history-toggle" onclick="toggleHistory('${b._id}')">
+              &#128196; View Full History
+            </button>
+            <div class="history-detail" id="history-${b._id}">
+              ${historyEntries.map((h, i) => `
+                <div class="entry">
+                  <div class="h-dot" style="background:${h.status.includes('Cancel') ? '#ef4444' : h.status.includes('Reschedule') ? '#f59e0b' : '#10b981'}"></div>
+                  <div class="h-info">
+                    <div class="h-status">${h.status}</div>
+                    <div class="h-time">${new Date(h.timestamp).toLocaleString()}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ''}
+
+          ${renderActions(b)}
+        </div>
+      `;
+    }
+
+    function toggleHistory(id) {
+      const el = document.getElementById(`history-${id}`);
+      if (el) el.classList.toggle("open");
+    }
+
+    function renderTimeline(b) {
+      if (b.status === "Cancelled") {
+        return `
+          <div class="timeline">
+            <div class="timeline-step">
+              <div class="timeline-dot done">&#10003;</div>
+            </div>
+            <div class="timeline-connector done"></div>
+            <div class="timeline-step">
+              <div class="timeline-dot cancelled">&#10007;</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;font-size:12px;color:#6b7280;">
+            <span>&#10003; Booked</span>
+            <span style="color:#ef4444;">&#10007; Cancelled</span>
+          </div>
+        `;
+      }
+
+      const steps = [
+        { label: "Pending", done: b.status !== "Pending" },
+        { label: "Confirmed", done: b.status === "In Progress" || b.status === "Completed" },
+        { label: "In Progress", done: b.status === "Completed" },
+        { label: "Completed", done: b.status === "Completed" }
+      ];
+
+      const currentIdx = steps.findIndex(s => !s.done);
+
+      return `
+        <div class="timeline">
+          ${steps.map((s, i) => {
+            const dotClass = s.done ? "done" : (i === currentIdx ? "active" : "pending");
+            const dotContent = s.done ? "&#10003;" : (i === currentIdx ? "●" : "○");
+            const connector = i < steps.length - 1
+              ? `<div class="timeline-connector ${s.done ? 'done' : ''}"></div>`
+              : '';
+            return `
+              <div class="timeline-step">
+                <div style="text-align:center;">
+                  <div class="timeline-dot ${dotClass}">${dotContent}</div>
+                  <div class="timeline-label">${s.label}</div>
+                </div>
+                ${connector}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderActions(b) {
+      const canCancel = b.status === "Pending" || b.status === "Confirmed";
+      const canReschedule = b.status === "Pending" || b.status === "Confirmed" || b.status === "In Progress";
+      const isDone = b.status === "Completed";
+      const reviewed = reviewedIds.has(b._id);
+
+      const actions = [];
+
+      if (canReschedule) actions.push(`<button class="btn btn-reschedule" onclick="openRescheduleModal('${b._id}')">Reschedule</button>`);
+      if (canCancel) actions.push(`<button class="btn btn-cancel" onclick="cancelBooking('${b._id}')">Cancel Booking</button>`);
+      if (isDone) actions.push(`<button class="btn btn-rate ${reviewed ? 'done' : ''}" onclick="${reviewed ? '' : "openReviewModal('"+b._id+"','"+escJs(b.helperName)+"')"}">${reviewed ? '&#10003; Reviewed' : '&#9733; Rate'}</button>`);
+
+      if (actions.length === 0) return '';
+      return `<div class="booking-actions">${actions.join('')}</div>`;
+    }
+
+    function escJs(s) { return (s||'').replace(/'/g,"\\'").replace(/"/g,"&quot;"); }
+
+    function getStatusColor(status) {
+      const map = {
+        "Pending": "#f59e0b",
+        "Confirmed": "#0077ff",
+        "In Progress": "#6366f1",
+        "Completed": "#10b981",
+        "Cancelled": "#ef4444"
+      };
+      return map[status] || "#d1d5db";
+    }
+
+    // Cancel
+
+    async function cancelBooking(id) {
+      if (!confirm("Are you sure you want to cancel this booking?")) return;
+
+      try {
+        const res = await fetch(`${API}/bookings/${id}/cancel`, { method: "PUT" });
+        const data = await res.json();
+
+        if (data.success) {
+          alert("Booking cancelled successfully.");
+          await fetchBookings();
+        } else {
+          alert(data.message || "Failed to cancel.");
+        }
+      } catch (err) {
+        console.log(err);
+        alert("Server error. Please try again.");
+      }
+    }
+
+    // Reschedule
+
+    function openRescheduleModal(id) {
+      rescheduleTargetId = id;
+      document.getElementById("newDate").value = "";
+      document.getElementById("newTime").value = "";
+      document.getElementById("rescheduleMsg").textContent = "";
+      document.getElementById("rescheduleModal").classList.add("show");
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById("newDate").min = tomorrow.toISOString().split("T")[0];
+    }
+
+    function closeRescheduleModal() {
+      document.getElementById("rescheduleModal").classList.remove("show");
+      rescheduleTargetId = null;
+    }
+
+    async function confirmReschedule() {
+      const date = document.getElementById("newDate").value;
+      const time = document.getElementById("newTime").value;
+      const msg = document.getElementById("rescheduleMsg");
+      const btn = document.getElementById("confirmRescheduleBtn");
+
+      if (!date || !time) {
+        msg.textContent = "Please select both date and time.";
+        msg.className = "lookup-msg error";
+        return;
+      }
+
+      btn.textContent = "Updating...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API}/bookings/${rescheduleTargetId}/reschedule`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ bookingDate: date, bookingTime: time })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          msg.textContent = "Booking rescheduled!";
+          msg.className = "lookup-msg success";
+          closeRescheduleModal();
+          fetchBookings();
+        } else {
+          msg.textContent = data.message || "Failed to reschedule.";
+          msg.className = "lookup-msg error";
+        }
+      } catch (err) {
+        console.log(err);
+        msg.textContent = "Server error.";
+        msg.className = "lookup-msg error";
+      } finally {
+        btn.textContent = "Confirm Reschedule";
+        btn.disabled = false;
+      }
+    }
+
+    // --- REVIEW SYSTEM ---
+
+    let reviewedIds = new Set();
+    let reviewTarget = null;
+    let currentRating = 0;
+
+    function openReviewModal(id, helperName) {
+      reviewTarget = { id, helperName };
+      currentRating = 0;
+      document.getElementById("reviewHelperName").textContent = "Rate your experience with " + helperName;
+      document.getElementById("reviewComment").value = "";
+      document.getElementById("reviewMsg").textContent = "";
+      document.getElementById("reviewMsg").className = "lookup-msg";
+      document.getElementById("submitReviewBtn").textContent = "Submit Review";
+      document.getElementById("submitReviewBtn").disabled = false;
+      highlightStars(0);
+      document.getElementById("ratingLabel").textContent = "Tap a star to rate";
+      document.getElementById("reviewModal").classList.add("show");
+    }
+
+    function closeReviewModal() {
+      document.getElementById("reviewModal").classList.remove("show");
+      reviewTarget = null;
+    }
+
+    function setRating(n) {
+      currentRating = n;
+      highlightStars(n);
+      const labels = ["", "Poor", "Fair", "Good", "Very Good", "Excellent"];
+      document.getElementById("ratingLabel").textContent = labels[n] || "Tap a star to rate";
+    }
+
+    function highlightStars(n) {
+      document.querySelectorAll("#starContainer span").forEach(el => {
+        const star = parseInt(el.dataset.star);
+        el.style.color = star <= n ? "#f59e0b" : "#d1d5db";
+      });
+    }
+
+    async function submitReview() {
+      if (currentRating === 0) {
+        document.getElementById("reviewMsg").textContent = "Please select a rating.";
+        document.getElementById("reviewMsg").className = "lookup-msg error";
+        return;
+      }
+
+      const btn = document.getElementById("submitReviewBtn");
+      btn.textContent = "Submitting...";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API}/reviews`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            bookingId: reviewTarget.id,
+            helperName: reviewTarget.helperName,
+            customerName: userData ? userData.name : "Anonymous",
+            rating: currentRating,
+            comment: document.getElementById("reviewComment").value.trim()
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          reviewedIds.add(reviewTarget.id);
+          document.getElementById("reviewMsg").textContent = "Review submitted! Thank you.";
+          document.getElementById("reviewMsg").className = "lookup-msg success";
+          setTimeout(() => { closeReviewModal(); fetchBookings(); }, 1200);
+        } else {
+          document.getElementById("reviewMsg").textContent = data.message || "Failed to submit review.";
+          document.getElementById("reviewMsg").className = "lookup-msg error";
+        }
+      } catch (err) {
+        console.log(err);
+        document.getElementById("reviewMsg").textContent = "Server error.";
+        document.getElementById("reviewMsg").className = "lookup-msg error";
+      } finally {
+        btn.textContent = "Submit Review";
+        btn.disabled = false;
+      }
+    }
+
+    // Enter key support
+    document.getElementById("phoneInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") fetchBookings();
+    });
+  </script>
+
+</body>
+</html>
